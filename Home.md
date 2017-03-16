@@ -12,6 +12,5 @@ A API é RESTful e todos os endpoints estão disponíveis na nossa [documentaç�
 3. [Listando origens](https://github.com/RoutEasy/routeasy-node-project/wiki/3.-Listando-origens)
 4. [Geocodificando endereços](https://github.com/RoutEasy/routeasy-node-project/wiki/4.-Geocodificando-endereços)
 5. Roteirizando
-    * [Criando order](https://github.com/RoutEasy/routeasy-node-project/wiki/5.-Criando-order)
     * [O objeto routing](https://github.com/RoutEasy/routeasy-node-project/wiki/6.-O-objeto-routing)
     * [Finalizando a roteirização](https://github.com/RoutEasy/routeasy-node-project/wiki/7.-Finalizando-a-roteirização)
