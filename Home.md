@@ -1,4 +1,4 @@
-![RoutEasy Pretty Logo](http://www.routeasy.com.br/lib/landing/img/routeasy-horizontal_180.png)
+![RoutEasy Pretty Logo](http://app.routeasy.com.br/lib/landing/img/routeasy-horizontal_180.png)
 
 # Bem-vindo ao Wiki do RoutEasy em português
 
