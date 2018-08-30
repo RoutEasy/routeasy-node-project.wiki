@@ -7,10 +7,11 @@ Este é um guia que disponibilizamos para nossos clientes poderem desenvolver su
 A API é RESTful e todos os endpoints estão disponíveis na nossa [documentação](http://api.routeasy.com.br/).
 
 ### Índice
-1. [Fazendo login](https://github.com/RoutEasy/routeasy-node-project/wiki/1.-Login)
-2. [Listando veículos](https://github.com/RoutEasy/routeasy-node-project/wiki/2.-Listando-veículos)
-3. [Listando origens](https://github.com/RoutEasy/routeasy-node-project/wiki/3.-Listando-origens)
-4. [Geocodificando endereços](https://github.com/RoutEasy/routeasy-node-project/wiki/4.-Geocodificando-endereços)
-5. Roteirizando
+* [Fazendo login](https://github.com/RoutEasy/routeasy-node-project/wiki/1.-Login)
+* [Listando veículos](https://github.com/RoutEasy/routeasy-node-project/wiki/2.-Listando-veículos)
+* [Listando origens](https://github.com/RoutEasy/routeasy-node-project/wiki/3.-Listando-origens)
+* [Geocodificando endereços](https://github.com/RoutEasy/routeasy-node-project/wiki/4.-Geocodificando-endereços)
+* Roteirizando
     * [O objeto routing](https://github.com/RoutEasy/routeasy-node-project/wiki/6.-O-objeto-routing)
-    * [Finalizando a roteirização](https://github.com/RoutEasy/routeasy-node-project/wiki/7.-Finalizando-a-roteirização)
+    * [Finalizando a roteirização](https://github.com/RoutEasy/routeasy-node-project/wiki/6.-Finalizando-a-roteiriza%C3%A7%C3%A3o)
+* [Integração: Data Transfer](https://github.com/RoutEasy/routeasy-node-project/wiki/Integra%C3%A7%C3%A3o:-Data-Transfer)
