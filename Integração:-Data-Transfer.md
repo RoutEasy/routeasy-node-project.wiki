@@ -1,6 +1,16 @@
-O primeiro passo e enviar o Delivery Group (segue exemplo com 10 endereços para roteirizar):
+## O que é a modalidade Data Transfer?
 
-`[POST] http://qa-app.routeasy.com.br/deliveries/group/create/2`
+O Data Transfer é a integração mais simples de fazer. De maneira geral, seu funcionamento é da seguinte forma:
+- Através do seu sistema, o operador do sistema seleciona os serviços (_deliveries_) e os envia para o RoutEasy;
+- O operador abre o RoutEasy em seu navegador, seleciona os serviços previamente enviados e roteiriza;
+- O operador tem a possibilidade de, através da própria plataforma, enviar o objeto final da roteirização de volta para o sistema de origem com todas as _deliveries_ ordenadas e com as rotas montadas. Para isto, basta que o cliente forneça um endpoint para receber e ler o objeto final da roteirização.
+
+## Delivery Group
+Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é um objeto que contém um array de _deliveries_ e o nome da roteirização para rápida identificação dentro do sistema. Então para iniciar com esta modalidade de integração, deve-se montar primeiro o delivery group em seu sistema.
+
+**Exemplo com 10 _deliveries_:**
+
+`[POST] http://app.routeasy.com.br/deliveries/group/create/2`
 
 **Request Body:**
 ```js
@@ -258,16 +268,20 @@ O primeiro passo e enviar o Delivery Group (segue exemplo com 10 endereços para
 | address.geocode.lat   | Float  | Latitude                 | Sim         |
 | address.geocode.lng   | Float  | Longitude                | Sim         |
 
-Sobre os campos de endereço, você pode mandar ou só o objeto `address.geocode` preenchido ou os demais campos. Quando já tem o geolocation, o sistema pula a etapa de busca das coordenadas, quando não tem ele pega os dados do endereço e busca no Google. Então na verdade nenhum aí é obrigatório de verdade. Mas eu coloquei tudo como "Sim" porque tem que ser ou um ou outro.
+Sobre os campos de endereço, você pode mandar **ou** só o objeto `address.geocode` preenchido **ou** os demais campos. Quando já tem o _geolocation_, o sistema pula a etapa de busca das coordenadas, quando não tem ele pega os dados do endereço e busca na API do Google. Ou seja, nenhum aí é obrigatório de verdade. Mas eu coloquei tudo como "Sim" porque **tem que ser um ou outro**.
 
-Bom, após enviar o grupo de deliveries, ele já se torna disponível na tela de criação de roteirização ao clicar em Integração de Sistemas dentro dos 3 pontinhos:
+Bom, após enviar o grupo de deliveries, ele já se torna disponível na tela de criação de roteirização ao clicar em Integração de Sistemas dentro do menu de opções (3 pontinhos):
 
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-05-08.png)
-Ao clicar em Roteirizar, a roteirização já iniciar. Mas ao clicar em Editar, os pontos deste grupo de deliveries carregam no mapa, dando a oportunidade de fazer alterações antes de iniciar a roteirização.
+Ao clicar em Roteirizar, dá início ao processo de roteirização. Mas ao clicar em Editar, os pontos deste grupo de deliveries carregam no mapa, dando a oportunidade de fazer alterações importante antes de iniciar a roteirização **(é recomendado clicar em Editar para verificar suas deliveries antes de enviar para roteirização)**.
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-05-29.png)
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-09-27.png)
 
-Com a roteirização finalizada, basta clicar no botão Finalizar para enviar o objeto Version para o endpoint que vocês irão fornecer:
+Com a roteirização finalizada, basta clicar no botão Finalizar para enviar o objeto **_Version_** para o endpoint que vocês irão fornecer:
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-15-33.png)
 
-Segue um exemplo do objeto version: https://paste.ubuntu.com/p/y3zMTnH27D/.
+Segue um exemplo do objeto version: https://paste.ubuntu.com/p/y3zMTnH27D/ (link expirado? contate william.kennedy@routeasy.com.br).
+
+## Objeto Version?
+O objeto _version_ é o objeto final da roteirização. Quando você roteiriza na plataforma da RoutEasy, automaticamente o sistema gera a versão 0. Na medida que o cliente vai **editando** as rotas geradas, o sistema vai gerando novas versões. Mas somente uma delas é a versão oficial, ou como chamamos internamente, a _starred version_. _Abaixo uma imagem de uma starred version selecionada_:
+![](http://blog.routeasy.com.br/wp-content/uploads/2018/09/Screenshot-from-2018-09-13-11-02-34.png)
