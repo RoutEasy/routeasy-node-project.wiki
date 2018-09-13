@@ -4,7 +4,7 @@
 
 Este é um guia que disponibilizamos para nossos clientes poderem desenvolver suas rotas consumindo a API do [RoutEasy](http://app.routeasy.com.br). Aqui você entenderá como é feito todo o processo de roteirização.
 
-A API é RESTful e todos os endpoints estão disponíveis na nossa [documentação](http://api.routeasy.com.br/).
+**Para que a integração funcione, os passos devem ser seguidos à risca**.
 
 ### Índice
 * [Fazendo login](https://github.com/RoutEasy/routeasy-node-project/wiki/1.-Login)
