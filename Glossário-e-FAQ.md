@@ -16,7 +16,7 @@ Para o melhor entendimento dos temas abordados nesta wiki, segue o glossário de
 ### O que é o RoutEasy Node Project?: 
 >É um projetinho em Node.js que serve para exemplificar como montar os objetos e realizar requisições entre um sistema isolado e a API da RoutEasy. Em breve iremos lançar exemplos em outras linguagens.
 ### É possível fazer a parte da gestão de entregas via API?: 
->Não. Mas você pode fazer a roteirização via API e depois acessar as rotas prontas na plataforma e prosseguir com a parte do acompanhamento e gestão das entregas normalmente.
+>No módulo de gestão de entregas é possível apenas receber as ações do motorista (_saiu para entrega, fez checkin no cliente, registrou uma ocorrência na entrega, etc_) em campo para atualizar em tempo real no sistema do cliente. 
 ### É possível calcular pedágio via API?: 
 >Não.
 ### O que é o token de resposta do delivery group?
