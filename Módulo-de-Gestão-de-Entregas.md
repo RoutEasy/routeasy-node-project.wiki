@@ -1,4 +1,10 @@
-Para receber os status do andamento da operação logística realizada pelo operador, é necessário fornecer um endpoint que irá receber as informações vindas do aplicativo. Abaixo podemos ver exemplos de requisições recebidas pelo endpoint fornecido:
+O Módulo de Gestão de Entregas da RoutEasy é essencial para manter a operação logística 100% sob controle. E com a integração entre sistemas, fica ainda mais fluido o acompanhamento do trajeto das rotas planejadas, permitindo que o cliente possa saber os status de cada entrega a partir de seu próprio sistema.
+
+O trabalho com eventos que o APP da RoutEasy faz, basicamente funciona da seguinte maneira: o motorista vai dar baixa em cada entrega a partir do momento da execução, e quando ele disparar o evento de Iniciar Rota (por exemplo), a requisição vai para os servidores da RoutEasy que o processam, armazenam no banco de dados e logo após faz as verificações de integrações. Quando ele encontra alguma associado à conta, ele monta os objetos que podem ser vistos logo abaixo e o enviam para um endpoint específico. Este endpoint é o cliente quem fornece.
+
+Até o momento, não há a possibilidade de cadastrar o endpoint para receber os eventos de atualização do motorista a partir da plataforma. Para se fazer possível esta integração, o cliente deve ter um plano Enterprise e entrar em contato com William Kennedy (william.kennedy@routeasy.com.br) para enviar o endpoint de recebimento dos eventos.
+
+> _PS: este exemplo foi montado em ambiente de desenvolvimento, portanto além dos ids não serem reais, os lugares onde estão http://localhost:3000 serão substituídos por https://app.routeasy.com.br em ambiente de produção e http://qa-app.routeasy.com.br em ambiente de QA._
 
 ### 1. Rota Iniciada
 Quando o motorista executar o evento de início de rota, a RoutEasy irá disparar este evento:
@@ -36,8 +42,8 @@ Quando o motorista executar o evento de início de rota, a RoutEasy irá dispara
 }
 ```
 
-### 2. Checkin no Cliente
-Evento enviado pela RoutEasy quando o motorista realizar o checkin no cliente:
+### 2. Check-in no Cliente
+Evento enviado pela RoutEasy quando o motorista realizar o check-in no cliente. O campo `values` contém os dados de geolocalização do motorista no momento do disparo do evento.
 ```js
 {
     "current": {
@@ -75,7 +81,7 @@ Evento enviado pela RoutEasy quando o motorista realizar o checkin no cliente:
 ```
 
 ### 3. Em Serviço
-Evento enviado pela RoutEasy quando o motorista inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc.:
+Evento enviado pela RoutEasy quando o motorista inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc. O campo `values` contém os dados de geolocalização do motorista no momento do disparo do evento.
 ```js
 {
     "current": {
@@ -113,7 +119,7 @@ Evento enviado pela RoutEasy quando o motorista inicia o serviço, seja ele a de
 ```
 
 ### 4.1. Serviço Completo
-Ao finalizar, o operador irá dar baixa no aplicativo como Serviço Completo - com sucesso ou não -. Abaixo podemos observar um evento de serviço completo com sucesso. Os anexos (assinatura e foto de comprovação da entrega) podem ser obtidos no campo de metadata `values`:
+Ao finalizar, o operador irá dar baixa no aplicativo como Serviço Completo - com sucesso ou não -. Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexos (assinatura e foto de comprovação da entrega) podem ser obtidos no campo de metadata `values`:
 ```js
 {
     "current": {
@@ -295,3 +301,5 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
     "previous": null
 }
 ```
+
+Dúvidas? Entre em contato com william.kennedy@routeasy.com.br.
