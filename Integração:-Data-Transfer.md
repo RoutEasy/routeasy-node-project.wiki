@@ -10,7 +10,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 
 **Exemplo com 10 _deliveries_:**
 
-`[POST] https://app.routeasy.com.br/deliveries/group/create`
+`[POST] https://app.routeasy.com.br/deliveries/group/create/2`
 
 **Request Body:**
 ```js
