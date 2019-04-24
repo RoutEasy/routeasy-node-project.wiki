@@ -274,8 +274,8 @@ Com a roteirização finalizada, basta clicar no botão Finalizar para enviar o 
 Segue um exemplo do objeto version: https://paste.ubuntu.com/p/Z8P9HRcxzH/ (link expirado? contate william.kennedy@routeasy.com.br).
 
 ## Objeto Version?
-O objeto _version_ é o objeto final da roteirização. Quando você roteiriza na plataforma da RoutEasy, automaticamente o sistema gera a versão 0. Na medida que o cliente vai **editando** as rotas geradas, o sistema vai gerando novas versões. Mas somente uma delas é a versão oficial, ou como chamamos internamente, a _starred version_. _Abaixo uma imagem de uma starred version selecionada_:
+O objeto _version_ é o objeto final da roteirização. Quando você roteiriza na plataforma da RoutEasy, automaticamente o sistema gera a versão 0. Na medida que o cliente vai **editando** as rotas geradas, o sistema vai gerando novas versões. Mas somente uma delas é a versão oficial, ou como chamamos internamente, a _starred version_. _Abaixo uma imagem de várias versions, com a starred version selecionada_:
 
-![](http://blog.routeasy.com.br/wp-content/uploads/2018/09/Screenshot-from-2018-09-13-11-02-34.png)
+![](http://blog.routeasy.com.br/wp-content/uploads/2019/04/Screenshot-from-2019-04-24-17-28-53.png)
 
 [Nesta página](https://gist.github.com/williamknn/3d393f50cd7c337a150c0b8aaafbb89b) está disponível o *schema* do objeto version.
