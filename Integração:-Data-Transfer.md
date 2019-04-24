@@ -241,8 +241,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | order_number          | String | Número do Pedido         | Não         |
 | additional_info_1     | String | Observações #1           | Não         |
 | additional_info_2     | String | Observações #2           | Não         |
-| weight                | Float  | Peso em KG               | Não         |
-| volume                | Float  | Volume em m³             | Não         |
+| loads                 | Array  | Capacidades **¹**        | Não         |
 | service_time          | Float  | Tempo de Serviço         | Não         |
 | email                 | String | E-mail do Cliente        | Não         |
 | phone                 | String | Telefone do Cliente      | Não         |
@@ -257,6 +256,8 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | address.geocode       | Object | Objeto de Geolocalização | Sim         |
 | address.geocode.lat   | Float  | Latitude                 | Sim         |
 | address.geocode.lng   | Float  | Longitude                | Sim         |
+
+_[1] O `loads` é um array de capacidades. O index[0] é o peso em quilo (kg) e o index[1] é o volume em metros cúbicos (m³). Os demais indexes são usados apenas em casos de multicapacidade._
 
 Sobre os campos de endereço, você pode mandar **ou** só o objeto `address.geocode` preenchido **ou** os demais campos. Quando já tem o _geolocation_, o sistema pula a etapa de busca das coordenadas, quando não tem ele pega os dados do endereço e busca na API do Google. Ou seja, nenhum aí é obrigatório de verdade. Mas eu coloquei tudo como "Sim" porque **tem que ser um ou outro**.
 
