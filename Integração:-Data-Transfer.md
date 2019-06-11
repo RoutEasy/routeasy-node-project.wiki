@@ -268,7 +268,8 @@ Ao clicar em Roteirizar, dá início ao processo de roteirização. Mas ao clica
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-05-29.png)
 ![](http://blog.routeasy.com.br/wp-content/uploads/2018/08/Screenshot-from-2018-08-29-17-09-27.png)
 
-Com a roteirização finalizada, basta clicar no botão Finalizar para enviar o objeto **_Version_** para o endpoint que vocês devem fornecer:
+## Retorno do Webhook
+Com a roteirização finalizada, basta clicar no botão *Finalizar* para enviar o objeto **_Version_** para o endpoint que vocês devem fornecer na página de configurações (Configurações > API e Integrações):
 ![](http://blog.routeasy.com.br/wp-content/uploads/2019/04/RoutEasy-1.png)
 
 Segue um exemplo do objeto version: https://paste.ubuntu.com/p/Z8P9HRcxzH/ (link expirado? contate william.kennedy@routeasy.com.br).
