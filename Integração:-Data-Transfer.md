@@ -22,6 +22,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "JOSE CARLOS LONGHIN - ME",
       "invoice_number": "728326",
       "order_number": "728326",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [24, 0],
@@ -36,6 +37,21 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
         "state": "SP",
         "postal_code": "15210000",
         "country": "BRASIL"
+      },
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
       }
     },
     {
@@ -43,12 +59,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "MARIANA DE ARAUJO ROSABONI - ME",
       "invoice_number": "728327",
       "order_number": "728327",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [4, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "RUA CASTRO ALVES",
         "street_number": "1314",
@@ -64,12 +96,26 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "CASA DE MATERIAIS P/ CONSTRUCOES SANTA RITA LTDA -",
       "invoice_number": "728328",
       "order_number": "728328",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [30, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "AVENIDA MARGINAL ROD SP-355 =",
         "street_number": "1541",
@@ -85,12 +131,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "JOSE CARLOS DE LIMA TRANSPORTES - ME",
       "invoice_number": "728329",
       "order_number": "728329",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [1, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "RUA BENTO SANTANA BRANCO ( ANEXO SALAO 1 )",
         "street_number": "220",
@@ -106,12 +168,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "GRACIANI & PAULINO LTDA - ME",
       "invoice_number": "728332",
       "order_number": "728332",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [14, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "AVENIDA ELIEZER MAGALHAES",
         "street_number": "37-77",
@@ -127,12 +205,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "JOSE CARLOS DE LIMA TRANSPORTES - ME",
       "invoice_number": "728333",
       "order_number": "728333",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [39, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "RUA BENTO SANTANA BRANCO ( ANEXO SALAO 1 )",
         "street_number": "220",
@@ -148,12 +242,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "CASA HIDALGO LTDA - ME",
       "invoice_number": "728335",
       "order_number": "728335",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [79, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 11:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 18:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "AVENIDA PEDRO DE TOLEDO",
         "street_number": "726",
@@ -169,12 +279,20 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "VIOLA MATERIAL AGRICOLA CONSTRUCAO E MOVEIS LTDA - ME",
       "invoice_number": "728336",
       "order_number": "728336",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [6, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	]
+      },
       "address": {
         "route": "RUA CEL. JONAS G. GONZAGA",
         "street_number": "667",
@@ -190,12 +308,28 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "CURITIBA COMERCIO MATS CONSTR LTDA - ME",
       "invoice_number": "728352",
       "order_number": "728352",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [27, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"skills": ["fragil"],
+      	"prohibited_vehicles": [
+      		"5cf5fe2a90d8f250edbea30e",
+      		"5cf5fe2090d8f250edbea30c"
+      	],
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 12:00 GMT-3"
+		 },
+		 {
+	       "start_time": "1970-01-01 13:00 GMT-3",
+	       "end_time": "1970-01-01 16:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "PRACA N. SENHORA APARECIDA",
         "street_number": "51",
@@ -211,12 +345,19 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "name": "CURITIBA COMERCIO MATS CONSTR LTDA - ME",
       "invoice_number": "728353",
       "order_number": "728353",
+      "additional_info": "",
       "additional_info_1": "",
       "additional_info_2": "",
       "loads": [11, 0],
       "service_time": 15,
       "email": "",
       "phone": "11910203040",
+      "constraints": {
+      	"window_daily": [{
+	       "start_time": "1970-01-01 08:00 GMT-3",
+	       "end_time": "1970-01-01 13:00 GMT-3"
+		 }]
+      },
       "address": {
         "route": "PRACA N. SENHORA APARECIDA",
         "street_number": "51",
@@ -239,12 +380,19 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | name                  | String | Nome do cliente          | Sim         |
 | invoice_number        | String | Nota Fiscal              | Não         |
 | order_number          | String | Número do Pedido         | Não         |
+| additional_info       | String | Observações              | Não         |
 | additional_info_1     | String | Observações #1           | Não         |
 | additional_info_2     | String | Observações #2           | Não         |
 | loads                 | Array  | Capacidades **¹**        | Não         |
 | service_time          | Float  | Tempo de Serviço         | Não         |
 | email                 | String | E-mail do Cliente        | Não         |
 | phone                 | String | Telefone do Cliente      | Não         |
+| constraints           | Object | Objeto de Restrições     | Não         |
+| constraints.skills    | String  | Array de Strings contendo características| Não         |
+| constraints.prohibited_vehicles| String | Array de IDs de veículos proibidos| Não         |
+| constraints.window_daily| Object Array | Array de objetos de janela horária| Não         |
+| constraints.window_daily.start_time| String | Data de início| Não         |
+| constraints.window_daily.end_time| String | Data de término da janela| Não         |
 | address               | Object | Objeto de Endereço       | Sim         |
 | address.route         | String | Logradouro               | Sim         |
 | address.street_number | String | Número                   | Sim         |
