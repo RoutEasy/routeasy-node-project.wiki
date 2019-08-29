@@ -302,4 +302,50 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 }
 ```
 
+## Schema dos eventos
+| **Campo**                           | **Tipo**   | **Descrição**                                                                                |
+|---------------------------------|--------|------------------------------------------------------------------------------------------|
+| current                         | Object | Todas as informações recebidas neste tipo de requisição estarão dentro do objeto current |
+| current._id                     | String | ID do evento                                                                             |
+| current.created                 | String | Data em que o evento foi gravado no banco de dados [1]                                   |
+| current.date                    | String | Data em que o evento realizado pelo operador [1]                                         |
+| current.action                  | String | Ação executada (start/check_in/start_service/complete)                                   |
+| current.tracking                | String | URL de monitoramento para o cliente final                                                |
+| current.status                  | String | Status da execução deste serviço [2]                                                     |
+| current.values                  | Object | Campo de metadata [3]                                                                    |
+| current.service                 | Object | Objeto com os dados do cliente (dados enviados previamente no delivery group)            |
+| current.service.id              | String | ID do cliente                                                                            |
+| current.service.code            | String | Código do cliente                                                                        |
+| current.service.name            | String | Nome do cliente                                                                          |
+| current.service.invoice_number  | String | Número da nota fiscal                                                                    |
+| current.service.order_number    | String | Número do pedido                                                                         |
+| current.service.shipment_number | String | Número da remessa                                                                        |
+
+[1]: Não necessariamente a data em que o evento foi criado é a mesma em que o evento foi enviado. O evento pode ser criado pelo operador às 12:06, mas não enviado por falta de sinal. Ao retomar o sinal, às 12:22 por exemplo, o evento será disparado e o horário armazenado no campo _created_.
+
+[2]: Os status dos serviços podem ser:
+
+| **Campo**     | **Descrição**               |
+|-----------|---------------------------------|
+| on_route  | Em trânsito para o cliente      |
+| arrived   | No local da execução do serviço |
+| servicing | Serviço em execução             |
+| completed | Serviço finalizado              |
+
+[3]: Os metadados enviados pelo operador são informações a respeito do serviço sem um schema definido. Dentro do values existem objetos com informações, e quase todos eles possuem as mesmas propriedades: key, value, label e type.
+
+| **Campo**           | **Descrição**                                                                                                                  |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------|
+| occurrence_code | Código da ocorrência. Dentro deste objeto estarão as informações a respeito da ocorrência que foi registrada pelo operador |
+| completion_type | Aqui podemos ver se o evento de “completed” foi completo com sucesso ou não. Os valores são success ou failure             |
+| description     | Descrição da ocorrência                                                                                                    |
+| comments        | Comentários do operador ao finalizar o serviço                                                                             |
+| name            | Nome do cliente que atendeu o operador                                                                                     |
+| document        | Documento do cliente que atendeu o operador                                                                                |
+| file_signature  | Arquivo de assinatura digital. O value deste campo é um array que pode receber múltiplas imagens (em base 64)              |
+| file_photo      | Arquivo de foto coletada pelo operador. O value deste campo e um array que pode receber múltiplas imagens (em base 64)     |
+| lat             | Latitude do momento do disparo do evento                                                                                   |
+| lng             | Longitude do momento do disparo do evento                                                                                  |
+| device          | ID do dispositivo usado pelo operador                                                                                      |
+
 Dúvidas? Entre em contato com william.kennedy@routeasy.com.br.
