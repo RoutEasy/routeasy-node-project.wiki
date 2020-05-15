@@ -1,3 +1,5 @@
+# Bem vindo Otário
+
 O Módulo de Gestão de Entregas da RoutEasy é essencial para manter a operação logística 100% sob controle. E com a integração entre sistemas, fica ainda mais fluido o acompanhamento do trajeto das rotas planejadas, permitindo que o cliente possa saber os status de cada entrega a partir de seu próprio sistema.
 
 O trabalho com eventos que o APP da RoutEasy faz, basicamente funciona da seguinte maneira: o motorista vai dar baixa em cada entrega a partir do momento da execução, e quando ele disparar o evento de Iniciar Rota (por exemplo), a requisição vai para os servidores da RoutEasy que o processam, armazenam no banco de dados e logo após faz as verificações de integrações. Quando ele encontra alguma associado à conta, ele monta os objetos que podem ser vistos logo abaixo e o enviam para um endpoint específico. Este endpoint é o cliente quem fornece.
@@ -746,11 +748,10 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 | current.job.operador.documentNumber| String | Documento do operador                                                                    |
 | current.job.operador.license_plate | String | Placa do veículo do operador                                                             |
 | current.job.operador.phone         | Array | Telefone(s) o do operador                                                                 |
-|----------------------------------------------------------------------------------------------------------------------------------------|
 
 [1]: Não necessariamente a data em que o evento foi criado é a mesma em que o evento foi enviado. O evento pode ser criado pelo operador às 12:06, mas não enviado por falta de sinal. Ao retomar o sinal, às 12:22 por exemplo, o evento será disparado e o horário armazenado no campo _created_.
 
-[2]: Os status dos Jobs podem ser:
+### Os status dos Jobs podem ser:
 
 | **Campo** | **Descrição**                    |
 |-----------|----------------------------------|
@@ -763,7 +764,7 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 | completed | Operador finalizou               |
 
 
-[3]: Os status dos serviços podem ser:
+### Os status dos serviços podem ser:
 
 | **Campo**     | **Descrição**               |
 |-----------|---------------------------------|
@@ -772,10 +773,11 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 | servicing | Serviço em execução             |
 | completed | Serviço finalizado              |
 
+### Informações que podem ser comunicadas em cada evento
+Diversas informações podem ser enviadas junto com os eventos comunicados pelo motorista. Essas informações serão apresentados no objeto ``{values}`` e possuem as propriedades: key, value, label e type.
 
-[4]: Os metadados enviados pelo operador são informações a respeito do serviço sem um schema definido. Dentro do values existem objetos com informações, e quase todos eles possuem as mesmas propriedades: key, value, label e type.
 
-| **Campo**           | **Descrição**                                                                                                                  |
+| **Key**           | **Descrição**                                                                                                                  |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------|
 | occurrence_code | Código da ocorrência. Dentro deste objeto estarão as informações a respeito da ocorrência que foi registrada pelo operador |
 | completion_type | Aqui podemos ver se o evento de “completed” foi completo com sucesso ou não. Os valores são success ou failure             |
