@@ -11,9 +11,10 @@ Para cadastrar um endpoint para receber os eventos do APP, acesse o menu de Conf
 
 Os objetos para os eventos do tipo Job são:
 
-## 1. Cria rota para o operador
-Objeto com status `on_hold` é enviado quando o Analista envia a rota ao operador.
+<details>
+  <summary>  ## 1. Cria rota para o operador  </summary>
 
+  Objeto com status `on_hold` é enviado quando o Analista envia a rota ao operador.
 ```js
 {
   "current": {
@@ -50,6 +51,9 @@ Objeto com status `on_hold` é enviado quando o Analista envia a rota ao operado
   "previous": null
 }
 ```
+</details>
+
+
 
 ## 2. Vinculada a rota ao operador
 Objeto com status `assigned` enviado quando o Analista atribuí a rota ao operador.
