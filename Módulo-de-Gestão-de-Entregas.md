@@ -1,4 +1,4 @@
-# Bem vindo Otário
+# Módulo de Gestão de Entregas
 
 O Módulo de Gestão de Entregas da RoutEasy é essencial para manter a operação logística 100% sob controle. E com a integração entre sistemas, fica ainda mais fluido o acompanhamento do trajeto das rotas planejadas, permitindo que o cliente possa saber os status de cada entrega a partir de seu próprio sistema.
 
