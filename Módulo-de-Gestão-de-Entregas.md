@@ -6,15 +6,16 @@ Para cadastrar um endpoint para receber os eventos do APP, acesse o menu de Conf
 
 > _PS: este exemplo foi montado em ambiente de desenvolvimento, portanto além dos ids não serem reais, os lugares onde estão http://localhost:3000 serão substituídos por https://app.routeasy.com.br em ambiente de produção e http://qa-app.routeasy.com.br em ambiente de QA._
 
-### Eventos do tipo Job {current.entity.type: "job"}
+## Eventos do tipo Job {current.entity.type: "job"}
 
 
 Os objetos para os eventos do tipo Job são:
 
+### 1. Rota criada para o operador 
+Objeto com status `on_hold` é enviado quando o Analista cria a rota ao operador.
 <details>
-  <summary>  ## 1. Cria rota para o operador  </summary>
+  <summary> Ver objeto exemplo  </summary>
 
-  Objeto com status `on_hold` é enviado quando o Analista envia a rota ao operador.
 ```js
 {
   "current": {
@@ -53,10 +54,11 @@ Os objetos para os eventos do tipo Job são:
 ```
 </details>
 
-
-
-## 2. Vinculada a rota ao operador
+### 2. Vinculada a rota ao operador
 Objeto com status `assigned` enviado quando o Analista atribuí a rota ao operador.
+<details>
+  <summary> Ver objeto exemplo  </summary>
+
 ```js
 {
   "current": {
@@ -93,9 +95,13 @@ Objeto com status `assigned` enviado quando o Analista atribuí a rota ao operad
   "previous": null
 }
 ```
+</details>
 
-## 3. Envia a rota ao operador
+### 3. Envia a rota ao operador
 Objeto com status `sent` enviado quando o Analista envia a rota ao operador.
+<details>
+  <summary> Ver objeto exemplo  </summary>
+
 ```js
 {
   "current": {
@@ -132,9 +138,12 @@ Objeto com status `sent` enviado quando o Analista envia a rota ao operador.
   "previous": null
 }
 ```
+</details>
 
-## 4. Operador aceitou a rota
+### 4. Operador aceitou a rota
 Objeto com status `accepted` enviado quando o Operador aceita a rota.
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -172,9 +181,12 @@ Objeto com status `accepted` enviado quando o Operador aceita a rota.
   "previous": null
 }
 ```
+</details>
 
-## 5. Operador iniciou a rota
+### 5. Operador iniciou a rota
 Objeto com status `on_route` enviado quando o Operador iniciou a rota.
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -212,8 +224,12 @@ Objeto com status `on_route` enviado quando o Operador iniciou a rota.
   "previous": null
 }
 ```
-## 6. Operador pausou a rota
+</details>
+
+### 6. Operador pausou a rota
 Objeto com status `on_break` enviado quando o Operador pausou a rota.
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -251,8 +267,12 @@ Objeto com status `on_break` enviado quando o Operador pausou a rota.
   "previous": null
 }
 ```
-## 7. Operador finalizou a rota
+</details>
+
+### 7. Operador finalizou a rota
 Objeto com status `completed` enviado quando o Operador concluiu a rota.
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -290,14 +310,18 @@ Objeto com status `completed` enviado quando o Operador concluiu a rota.
   "previous": null
 }
 ```
+</details>
 
 
 ***
 
-### Eventos do tipo Task {current.entity.type: "task"}
+## Eventos do tipo Task {current.entity.type: "task"}
 
-## 1. Operador iniciou a rota
+### 1. Operador iniciou a rota
 Objeto com status `on_route` é enviado quando o operador iniciar a rota.
+<details>
+  <summary> Ver objeto exemplo  </summary>
+
 ```js
 {
   "current": {
@@ -345,10 +369,12 @@ Objeto com status `on_route` é enviado quando o operador iniciar a rota.
   "previous": null
 }
 ```
+</details>
 
-## 2. Operador realizou check-in no cliente
+### 2. Operador realizou check-in no cliente
 Objeto com status `arrived` é enviado quando o operador realizar o check-in no cliente. 
-
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -402,10 +428,12 @@ Objeto com status `arrived` é enviado quando o operador realizar o check-in no 
     "previous": null
 }
 ```
+</details>
 
-## 3. Operador em serviço
+### 3. Operador em serviço
 Objeto com status `servicing` é enviado quando o operador inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc.
-
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -459,11 +487,13 @@ Objeto com status `servicing` é enviado quando o operador inicia o serviço, se
     "previous": null
 }
 ```
+</details>
 
-## 4.1. Operador finalizou serviço
+### 4.1. Operador finalizou serviço
 Objeto com status `completed` é enviado quando o operador irá dar baixa no aplicativo como Serviço Completo - com sucesso ou não -
 Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexos (assinatura e foto de comprovação da entrega) podem ser obtidos no campo de metadata `values`.
-
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -571,9 +601,12 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
     "previous": null
 }
 ```
+</details>
 
-## 4.2. Operador finalizou o serviço, porém com falhas
+### 4.2. Operador finalizou o serviço, porém com falhas
 Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente, objeto errado, etc, o evento de serviço vem com `completion_type: failure`, como pode ser visto no objeto de exemplo abaixo.
+<details>
+  <summary> Ver objeto exemplo  </summary>
 
 ```js
 {
@@ -681,6 +714,7 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
     "previous": null
 }
 ```
+</details>
 
 ## Schema dos eventos
 | **Campo**                       |**Tipo**| **Descrição**                                                                               |
