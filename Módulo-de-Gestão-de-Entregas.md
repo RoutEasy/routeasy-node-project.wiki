@@ -1,5 +1,3 @@
-# Módulo de Gestão de Entregas
-
 O Módulo de Gestão de Entregas da RoutEasy é essencial para manter a operação logística 100% sob controle. E com a integração entre sistemas, fica ainda mais fluido o acompanhamento do trajeto das rotas planejadas, permitindo que o cliente possa saber os status de cada entrega a partir de seu próprio sistema.
 
 O trabalho com eventos que o APP da RoutEasy faz, basicamente funciona da seguinte maneira: o motorista vai dar baixa em cada entrega a partir do momento da execução, e quando ele disparar o evento de Iniciar Rota (por exemplo), a requisição vai para os servidores da RoutEasy que o processam, armazenam no banco de dados e logo após faz as verificações de integrações. Quando ele encontra alguma associado à conta, ele monta os objetos que podem ser vistos logo abaixo e o enviam para um endpoint específico. Este endpoint é o cliente quem fornece.
