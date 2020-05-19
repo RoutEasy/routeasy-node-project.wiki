@@ -1,18 +1,34 @@
 O Módulo de Gestão de Entregas da RoutEasy é essencial para manter a operação logística 100% sob controle. E com a integração entre sistemas, fica ainda mais fluido o acompanhamento do trajeto das rotas planejadas, permitindo que o cliente possa saber os status de cada entrega a partir de seu próprio sistema.
 
-O trabalho com eventos que o APP da RoutEasy faz, basicamente funciona da seguinte maneira: o motorista vai dar baixa em cada entrega a partir do momento da execução, e quando ele disparar o evento de Iniciar Rota (por exemplo), a requisição vai para os servidores da RoutEasy que o processam, armazenam no banco de dados e logo após faz as verificações de integrações. Quando ele encontra alguma associado à conta, ele monta os objetos que podem ser vistos logo abaixo e o enviam para um endpoint específico. Este endpoint é o cliente quem fornece.
+O trabalho com eventos que o APP da RoutEasy faz, basicamente funciona da seguinte maneira: o motorista vai dar baixa em cada serviço a partir do momento da execução, e quando ele disparar o evento de Iniciar Rota (por exemplo), a requisição vai para os servidores da RoutEasy que o processam, armazenam no banco de dados e logo após faz as verificações de integrações. Quando ele encontra alguma associado à conta, ele monta os objetos que podem ser vistos logo abaixo e o enviam para um endpoint específico. Este endpoint é o cliente quem fornece.
 
-Para cadastrar um endpoint para receber os eventos do APP, acesse o menu de Configurações na aba API e Integrações e cadastre seu endereço na seção Endpoint para a envio de eventos (baixas realizadas pelos motoristas), com o tipo RoutEasy.
+Para cadastrar um endpoint para receber os eventos do APP, acesse o menu de *Configurações* na aba *API e Integrações* e cadastre seu endereço na seção Endpoint para a envio de eventos (baixas realizadas pelos motoristas), com o tipo RoutEasy.
 
-> _PS: este exemplo foi montado em ambiente de desenvolvimento, portanto além dos ids não serem reais, os lugares onde estão http://localhost:3000 serão substituídos por https://app.routeasy.com.br em ambiente de produção e http://qa-app.routeasy.com.br em ambiente de QA._
+> _PS: este exemplo foi montado em ambiente de desenvolvimento, portanto além dos ids não serem reais, os lugares onde estão http://localhost:3000 serão substituídos por https://app.routeasy.com.br em ambiente de produção e https://qa-app.routeasy.com.br em ambiente de QA._
 
-## Eventos do tipo Job {current.entity.type: "job"}
+## Versão da API
+**Dentro da plataforma (acessível em Configurações > API e Integrações) está disponível para o cliente selecionar tanto a v1 quanto a v2 da API de integração. A documentação aqui descrita é referente à v2. A v1 será descontinuada em breve.**
+
+## Eventos de Rota
+Os eventos de rota (job) são os eventos relacionados a todo o trajeto do motorista. Os eventos de rota são identificáveis através do campo: `{current.entity.type: "job"}`. No momento em que o operador aceita uma rota, por exemplo, é gerado um evento de rota. Dentro da rota, podemos ter diversos eventos, citados abaixo:
+
+| **Status**| **Descrição**                    |
+|-----------|----------------------------------|
+| created   | Rota criada                      |
+| assigned  | Rota atribuída ao operador       |
+| sent      | Rota enviada ao operador         |
+| accepted  | Rota aceita pelo operador        |
+| refused   | Rota negada pelo operador        |
+| on_route  | Operador no trajeto              |
+| on_break  | Operador pausou                  |
+| completed | Operador finalizou               |
 
 
-Os objetos para os eventos do tipo Job são:
+Os objetos para os eventos do tipo `job` são:
 
-### 1. Rota criada para o operador 
-Objeto com status `on_hold` é enviado quando o Analista cria a rota ao operador.
+### 1. Criação de rota
+Um objeto com o status `on_hold` é enviado quando o analista cria uma rota.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -54,8 +70,9 @@ Objeto com status `on_hold` é enviado quando o Analista cria a rota ao operador
 ```
 </details>
 
-### 2. Vinculada a rota ao operador
-Objeto com status `assigned` enviado quando o Analista atribuí a rota ao operador.
+### 2. Vínculo da rota a um operador
+Um objeto com o status `assigned` é enviado quando o analista atribui uma rota a um operador.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -97,8 +114,9 @@ Objeto com status `assigned` enviado quando o Analista atribuí a rota ao operad
 ```
 </details>
 
-### 3. Envia a rota ao operador
-Objeto com status `sent` enviado quando o Analista envia a rota ao operador.
+### 3. Envio de uma rota a um operador
+Um objeto com o status `sent` é enviado quando o analista envia a rota ao operador. Neste momento o operador já tem a rota em seu APP, mas ainda é necessário aceitar ou recusar.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -140,8 +158,9 @@ Objeto com status `sent` enviado quando o Analista envia a rota ao operador.
 ```
 </details>
 
-### 4. Operador aceitou a rota
-Objeto com status `accepted` enviado quando o Operador aceita a rota.
+### 4. Rota aceita pelo operador
+Um objeto com o status `accepted` é enviado quando o operador aceita a rota a ele atribuída.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -183,8 +202,9 @@ Objeto com status `accepted` enviado quando o Operador aceita a rota.
 ```
 </details>
 
-### 5. Operador iniciou a rota
-Objeto com status `on_route` enviado quando o Operador iniciou a rota.
+### 5. Início de rota
+Um objeto com o status `on_route` é enviado quando o operador inicia a rota a ele atribuída.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -226,8 +246,9 @@ Objeto com status `on_route` enviado quando o Operador iniciou a rota.
 ```
 </details>
 
-### 6. Operador pausou a rota
-Objeto com status `on_break` enviado quando o Operador pausou a rota.
+### 6. Rota pausada
+Um objeto com o status `on_break` é enviado quando o operador pausa uma rota.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -269,8 +290,9 @@ Objeto com status `on_break` enviado quando o Operador pausou a rota.
 ```
 </details>
 
-### 7. Operador finalizou a rota
-Objeto com status `completed` enviado quando o Operador concluiu a rota.
+### 7. Finalização de rota
+Um objeto com o status `completed` é enviado quando o operador conclui uma rota, com sucesso ou não.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -315,10 +337,12 @@ Objeto com status `completed` enviado quando o Operador concluiu a rota.
 
 ***
 
-## Eventos do tipo Task {current.entity.type: "task"}
+## Eventos de serviço
+Os eventos de serviço (task) são os eventos relacionados a cada serviço dentro de uma rota. Por "serviço" generalizamos o que pode ser realizado pelo motorista. Pode ser uma entrega, uma coleta ou um serviço propriamente dito. Os eventos de serviço são identificáveis através do campo: `{current.entity.type: "task"}`. No momento em que o operador inicia um serviço, por exemplo, é gerado um evento de task. Dentro da task, podemos ter diversos eventos, citados abaixo:
 
-### 1. Operador iniciou a rota
-Objeto com status `on_route` é enviado quando o operador iniciar a rota.
+### 1. Inicialização do serviço
+Objeto com status `on_route` é enviado quando o operador iniciar o serviço.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -344,9 +368,9 @@ Objeto com status `on_route` é enviado quando o operador iniciar a rota.
     "service": {
       "id": "5eaae65dc9732214e9b4b8a5",
       "name": "Cliente 2",
-      "invoice_number": null,
-      "order_number": null,
-      "shipment_number": null
+      "invoice_number": "41140502834982004563550010000084111000132248",
+      "order_number": "4456521",
+      "shipment_number": "0000566"
     },
     "job": {
       "id": "5eaae67cc9732214e9b4b8b2",
@@ -371,8 +395,9 @@ Objeto com status `on_route` é enviado quando o operador iniciar a rota.
 ```
 </details>
 
-### 2. Operador realizou check-in no cliente
-Objeto com status `arrived` é enviado quando o operador realizar o check-in no cliente. 
+### 2. Check-in realizado no cliente
+Um objeto com status `arrived` é enviado quando o operador realizar o check-in no cliente.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -405,7 +430,7 @@ Objeto com status `arrived` é enviado quando o operador realizar o check-in no 
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
-            "shipment_number": null
+            "shipment_number": "0000566"
         },
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
@@ -431,7 +456,8 @@ Objeto com status `arrived` é enviado quando o operador realizar o check-in no 
 </details>
 
 ### 3. Operador em serviço
-Objeto com status `servicing` é enviado quando o operador inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc.
+Um objeto com o status `servicing` é enviado quando o operador inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -464,7 +490,7 @@ Objeto com status `servicing` é enviado quando o operador inicia o serviço, se
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
-            "shipment_number": null
+            "shipment_number": "0000566"
         },
        "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
@@ -489,9 +515,12 @@ Objeto com status `servicing` é enviado quando o operador inicia o serviço, se
 ```
 </details>
 
-### 4.1. Operador finalizou serviço
-Objeto com status `completed` é enviado quando o operador irá dar baixa no aplicativo como Serviço Completo - com sucesso ou não -
+### 4. Finalização de serviço
+Um objeto com status `completed` é enviado quando o operador der baixa no aplicativo como Serviço Completo (com sucesso ou não).
 Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexos (assinatura e foto de comprovação da entrega) podem ser obtidos no campo de metadata `values`.
+
+
+#### Finalização com sucesso
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -578,7 +607,7 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
-            "shipment_number": null
+            "shipment_number": "0000566"
         }
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
@@ -603,8 +632,9 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
 ```
 </details>
 
-### 4.2. Operador finalizou o serviço, porém com falhas
+### Finalização com falha
 Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente, objeto errado, etc, o evento de serviço vem com `completion_type: failure`, como pode ser visto no objeto de exemplo abaixo.
+
 <details>
   <summary> Ver objeto exemplo  </summary>
 
@@ -691,7 +721,7 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
-            "shipment_number": null
+            "shipment_number": "0000566"
         },
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
@@ -716,6 +746,118 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 ```
 </details>
 
+
+## Eventos de serviços consolidados
+Os eventos de serviços consolidados (`{current.entity.type: "service"}`) são enviados quando há mais de um cliente em um mesmo endereço e configuração de consolidação de serviços está ativa. Se tratando de um serviço consolidado (por exemplo, 3 serviços em um mesmo endereço), a API irá disparar os eventos na seguinte ordem:
+- *Início de rota* para todos os serviços (tipo `task`)
+- *Check-in* no cliente para todos os serviços (tipo `task`)
+- *Em serviço* para todos os serviços (tipo `task`)
+- *Serviço finalizado* individualmente para o primeiro cliente finalizado (tipo `service`)
+- *Serviço finalizado* individualmente para o segundo cliente finalizado (tipo `service`)
+- *Serviço finalizado* individualmente para o terceiro cliente finalizado (tipo `service`)
+- *Serviço finalizado* para todos os clientes deste endereço (tipo `task`)
+
+Nas finalizações de serviço individuais, o array de `services` conterá apenas um serviço, que é referente ao cliente que o operador está finalizando.
+
+Abaixo segue um exemplo de uma finalização de serviço de um cliente consolidado (tipo `service`):
+
+<details>
+  <summary> Ver objeto exemplo  </summary>
+
+```js
+{
+  "current": {
+    "_id": "5ebf0494cfcab7498f752d1d",
+    "entity": {
+      "status": "completed",
+      "id": "5eb472dc41c591195a8db609",
+      "type": "service"
+    },
+    "eventType": "action",
+    "date": "2020-05-15T21:07:26.268Z",
+    "action": "complete",
+    "sender": "5ebb163e2d55986e21ad0732",
+    "user": "5e8233b4c4da01e4666d94a7",
+    "values": {
+      "occurrence_code": {
+        "_id": "5ebf0494cfcab7498f752d24",
+        "key": "occurrence_code",
+        "value": "0101",
+        "label": "Código de Ocorrência",
+        "type": "info"
+      },
+      "completion_type": "success",
+      "description": {
+        "_id": "5ebf0494cfcab7498f752d22",
+        "key": "description",
+        "value": "Teste",
+        "label": "Descrição",
+        "type": "info"
+      },
+      "name": {
+        "_id": "5ebf0494cfcab7498f752d21",
+        "key": "name",
+        "value": "Icuci",
+        "label": "Nome",
+        "type": "info"
+      },
+      "document": {
+        "_id": "5ebf0494cfcab7498f752d20",
+        "key": "document",
+        "value": "Vc c",
+        "label": "Documento",
+        "type": "info"
+      },
+      "file_signature": {
+        "_id": "5ebf0494cfcab7498f752d1f",
+        "key": "file_signature",
+        "value": [],
+        "label": "Assinatura",
+        "type": "attachment"
+      },
+      "file_photo": {
+        "_id": "5ebf0494cfcab7498f752d1e",
+        "key": "file_photo",
+        "value": [],
+        "label": "Foto",
+        "type": "attachment"
+      }
+    },
+    "created": "2020-05-15T21:07:32.083Z",
+    "__v": 0,
+    "tracking": "http://localhost:3000/tracking?hash=c206efe5089f929f89a9feab0261cfce2891ee122482754b2fade224d494af9fa088b18339504fc81236b23d28d6561a02e8c5d3c3822a47197746dfe30e70235e04b597cb6c19dc79d483cb724b4519",
+    "services": [
+      {
+        "name": "Cliente 4",
+        "code": "040405",
+        "invoice_number": "NF0404124",
+        "order_number": "ORDER 341",
+        "shipment_number": "RM 120"
+      }
+    ],
+    "job": {
+      "id": "5eb4765a41c591195a8db621",
+      "due_date": "2020-05-07T20:58:02.327Z",
+      "routing": "5eb472dc41c591195a8db5f4",
+      "route": {
+        "id": "5eb472de41c591195a8db611",
+        "name": "Rota 1"
+      },
+      "operator": {
+        "displayName": "Adilson José",
+        "documentNumber": "121321232",
+        "license_plate": "AFD1561",
+        "phone": [
+          "(11) 95067-3027"
+        ]
+      }
+    }
+  },
+  "previous": null
+}
+```
+</details>
+
 ## Schema dos eventos
 | **Campo**                       |**Tipo**| **Descrição**                                                                               |
 |---------------------------------|--------|---------------------------------------------------------------------------------------------|
@@ -727,13 +869,12 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 | current.tracking                   | String | URL de monitoramento para o cliente final                                                |
 | current.status                     | String | Status da execução deste serviço [2]                                                     |
 | current.values                     | Object | Campo de metadata [3]                                                                    |
-| current.service                    | Object | Objeto com os dados do cliente (dados enviados previamente no delivery group)            |
-| current.service.id                 | String | ID do cliente                                                                            |
-| current.service.code               | String | Código do cliente                                                                        |
-| current.service.name               | String | Nome do cliente                                                                          |
-| current.service.invoice_number     | String | Número da nota fiscal                                                                    |
-| current.service.order_number       | String | Número do pedido                                                                         |
-| current.service.shipment_number    | String | Número da remessa                                                                        |
+| current.services                   | Array  | Array com os dados dos clientes (dados enviados previamente no delivery group)           |
+| current.services.code              | String | Código do cliente                                                                        |
+| current.services.name              | String | Nome do cliente                                                                          |
+| current.services.invoice_number    | String | Número da nota fiscal                                                                    |
+| current.services.order_number      | String | Número do pedido                                                                         |
+| current.services.shipment_number   | String | Número da remessa                                                                        |
 | current.job                        | Object | Contém os dados de contato do operador e informações da rota                             |
 | current.job.id                     | String | Id do Job                                                                                |
 | current.job.due_date               | String | Data final de entrega                                                                    |
@@ -748,18 +889,6 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
 | current.job.operador.phone         | Array | Telefone(s) o do operador                                                                 |
 
 [1]: Não necessariamente a data em que o evento foi criado é a mesma em que o evento foi enviado. O evento pode ser criado pelo operador às 12:06, mas não enviado por falta de sinal. Ao retomar o sinal, às 12:22 por exemplo, o evento será disparado e o horário armazenado no campo _created_.
-
-### Os status dos Jobs podem ser:
-
-| **Campo** | **Descrição**                    |
-|-----------|----------------------------------|
-| create    | Rota criada                      |
-| assigned  | Rota vinculado ao operado        |
-| sent      | Rota enviada ao operador         |
-| accepted  | Rota aceita pelo operador        |
-| on_route  | Operador na rota                 |
-| on_break  | Operador pausou                  |
-| completed | Operador finalizou               |
 
 
 ### Os status dos serviços podem ser:
