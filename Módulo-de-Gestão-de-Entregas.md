@@ -858,7 +858,7 @@ Abaixo segue um exemplo de uma finalização de serviço de um cliente consolida
 ```
 </details>
 
-## Schema dos eventos
+## Schema dos eventos de serviços (tipo task e service)
 | **Campo**                       |**Tipo**| **Descrição**                                                                               |
 |---------------------------------|--------|---------------------------------------------------------------------------------------------|
 | current                            | Object | Todas as informações recebidas neste tipo de requisição estarão dentro do objeto current |
