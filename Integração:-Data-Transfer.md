@@ -1,9 +1,9 @@
 ## O que é a modalidade Data Transfer?
 
 O Data Transfer é a integração mais simples de fazer. De maneira geral, seu funcionamento é da seguinte forma:
-- Através do seu sistema, o operador do sistema seleciona os serviços (_deliveries_) e os envia para o RoutEasy;
-- O operador abre o RoutEasy em seu navegador, seleciona os serviços previamente enviados e roteiriza;
-- O operador tem a possibilidade de, através da própria plataforma, enviar o objeto final da roteirização de volta para o sistema de origem com todas as _deliveries_ ordenadas e com as rotas montadas. Para isto, basta que o cliente forneça um endpoint para receber e ler o objeto final da roteirização.
+- Através do seu sistema, o analista do sistema seleciona os serviços (_deliveries_) e os envia para o RoutEasy;
+- O analista abre o RoutEasy em seu navegador, seleciona os serviços previamente enviados e roteiriza;
+- O analista tem a possibilidade de, através da própria plataforma, enviar o objeto final da roteirização de volta para o sistema de origem com todas as _deliveries_ ordenadas e com as rotas montadas. Para isto, basta que o cliente forneça um endpoint para receber e ler o objeto final da roteirização.
 
 ## Delivery Group
 Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é um objeto que contém um array de _deliveries_ e o nome da roteirização para rápida identificação dentro do sistema. Então para iniciar com esta modalidade de integração, deve-se montar primeiro o delivery group em seu sistema.
