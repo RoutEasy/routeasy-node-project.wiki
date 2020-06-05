@@ -608,7 +608,7 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
             "shipment_number": "0000566"
-        }
+        },
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
             "due_date": "2020-04-30T14:53:48.323Z",
