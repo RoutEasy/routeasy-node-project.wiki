@@ -365,13 +365,13 @@ Objeto com status `on_route` é enviado quando o operador iniciar o serviço.
     "__v": 0,
     "tracking": "http://localhost:3000/tracking?hash=7f97ba1e170600b2f174ad1bf40d22755a40cf0bc9982d90f912668a2cb171f6e631d6c9195b157eac556b49a02cd4bd965e3dc4a810f104ad8a0324af05731e63b8dce1f494208e5c7e65efd6a4dc55",
     "status": "on_route",
-    "service": {
+    "services": [{
       "id": "5eaae65dc9732214e9b4b8a5",
       "name": "Cliente 2",
       "invoice_number": "41140502834982004563550010000084111000132248",
       "order_number": "4456521",
       "shipment_number": "0000566"
-    },
+    }],
     "job": {
       "id": "5eaae67cc9732214e9b4b8b2",
       "due_date": "2020-04-30T14:53:48.323Z",
@@ -424,14 +424,14 @@ Um objeto com status `arrived` é enviado quando o operador realizar o check-in 
         "__v": 0,
         "tracking": "http://localhost:3000/tracking?hash=9976d5ab2db8744fa6c459c8b635c5381180525d88abc1e7d77c3b950b158337351b26e4f407ff4214aa23a0f0d64ee9f041f42feb85fd2e69ad2a08c065bc5b274eebdb05143ab11dfce03c63df46b4",
         "status": "arrived",
-        "service": {
+        "services": [{
             "id": "5c61e43873921910e1a26921",
             "code": "19337462000127",
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
             "shipment_number": "0000566"
-        },
+        }],
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
             "due_date": "2020-04-30T14:53:48.323Z",
@@ -484,14 +484,14 @@ Um objeto com o status `servicing` é enviado quando o operador inicia o serviç
         "__v": 0,
         "tracking": "http://localhost:3000/tracking?hash=9976d5ab2db8744fa6c459c8b635c5381180525d88abc1e7d77c3b950b158337351b26e4f407ff4214aa23a0f0d64ee9f041f42feb85fd2e69ad2a08c065bc5b274eebdb05143ab11dfce03c63df46b4",
         "status": "servicing",
-        "service": {
+        "services": [{
             "id": "5c61e43873921910e1a26921",
             "code": "19337462000127",
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
             "shipment_number": "0000566"
-        },
+        }],
        "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
             "due_date": "2020-04-30T14:53:48.323Z",
@@ -601,14 +601,14 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
         "__v": 0,
         "tracking": "http://localhost:3000/tracking?hash=9976d5ab2db8744fa6c459c8b635c5381180525d88abc1e7d77c3b950b158337351b26e4f407ff4214aa23a0f0d64ee9f041f42feb85fd2e69ad2a08c065bc5b274eebdb05143ab11dfce03c63df46b4",
         "status": "completed",
-        "service": {
+        "services": [{
             "id": "5c61e43873921910e1a26921",
             "code": "19337462000127",
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
             "shipment_number": "0000566"
-        },
+        }],
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
             "due_date": "2020-04-30T14:53:48.323Z",
@@ -715,14 +715,14 @@ Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente,
         "__v": 0,
         "tracking": "http://localhost:3000/tracking?hash=9976d5ab2db8744fa6c459c8b635c5381180525d88abc1e7d77c3b950b158337351b26e4f407ff4214aa23a0f0d64ee9f041f42feb85fd2e69ad2a08c065bc5b274eebdb05143ab11dfce03c63df46b4",
         "status": "completed",
-        "service": {
+        "services": [{
             "id": "5c61e43873921910e1a26921",
             "code": "19337462000127",
             "name": "SUPERMERCADO NOVA ESPERANCA LTDA ME LTDA",
             "invoice_number": "41140502834982004563550010000084111000132252",
             "order_number": "44070",
             "shipment_number": "0000566"
-        },
+        }],
         "job": {
             "id": "5eaae67cc9732214e9b4b8b2",
             "due_date": "2020-04-30T14:53:48.323Z",
