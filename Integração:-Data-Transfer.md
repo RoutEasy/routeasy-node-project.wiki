@@ -420,7 +420,7 @@ Ao clicar em Roteirizar, dá início ao processo de roteirização. Mas ao clica
 Com a roteirização finalizada, basta clicar no botão *Finalizar* para enviar o objeto **_Version_** para o endpoint que vocês devem fornecer na página de configurações (Configurações > API e Integrações):
 ![](http://blog.routeasy.com.br/wp-content/uploads/2019/04/RoutEasy-1.png)
 
-Segue um exemplo do objeto version: https://paste.ubuntu.com/p/f6Kd32CWHK/ (link expirado? contate william.kennedy@routeasy.com.br).
+Segue um exemplo do objeto version: https://paste.ubuntu.com/p/zxxFv5FGzK/ (link expirado? contate william.kennedy@routeasy.com.br).
 
 ## Objeto Version?
 O objeto _version_ é o objeto final da roteirização. Quando você roteiriza na plataforma da RoutEasy, automaticamente o sistema gera a versão 0. Na medida que o cliente vai **editando** as rotas geradas, o sistema vai gerando novas versões. Mas somente uma delas é a versão oficial, ou como chamamos internamente, a _starred version_. _Abaixo uma imagem de várias versions, com a starred version selecionada_:
