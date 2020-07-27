@@ -340,7 +340,75 @@ Um objeto com o status `completed` é enviado quando o operador conclui uma rota
 ## Eventos de serviço
 Os eventos de serviço (task) são os eventos relacionados a cada serviço dentro de uma rota. Por "serviço" generalizamos o que pode ser realizado pelo motorista. Pode ser uma entrega, uma coleta ou um serviço propriamente dito. Os eventos de serviço são identificáveis através do campo: `{current.entity.type: "task"}`. No momento em que o operador inicia um serviço, por exemplo, é gerado um evento de task. Dentro da task, podemos ter diversos eventos, citados abaixo:
 
-### 1. Inicialização do serviço
+### 1. Criação do serviço
+Ao atribuir a rota a um operador, a API da RoutEasy irá enviar individualmente um evento informando que o serviço foi criado e está em espera (status `on_hold`).
+
+<details>
+<summary> Ver objeto exemplo </summary>
+
+```js
+{
+  "current": {
+    "_id": "5f1f1fb99db11278e2a9e948",
+    "entity": {
+      "id": "5f1f1fa19db11278e2a9e842",
+      "status": "on_hold",
+      "type": "task"
+    },
+    "eventType": "action",
+    "action": "create",
+    "sender": "55f753f68b0eb0bd25abf98b",
+    "user": "55f753f68b0eb0bd25abf98b",
+    "values": {},
+    "created": "2020-07-27T18:40:57.193Z",
+    "date": "2020-07-27T18:40:57.193Z",
+    "__v": 0,
+    "tracking": "http://localhost:3000/tracking?hash=a1616e8bc6b85d6a13391f39748064e96505939acf5660cc1ecdf04bab0b5433f7ce33e17d0a61822ef7ca2f0b46cac8434d063184eeeeecee5213e8f12efada5f880c5f3fe435a567353c714100ef17",
+    "status": "on_hold",
+    "services": [
+      {
+        "name": "GRACIANI & PAULINO LTDA - ME",
+        "code": "ABC0000005",
+        "invoice_number": "728332",
+        "order_number": "728332",
+        "shipment_number": null,
+        "email": "essetambemtem@email.com",
+        "phone": "11910203040"
+      },
+      {
+        "name": "OTORRINODEMAIS OTORRINOLARINGOLOGIA LTDA - ME",
+        "code": "ABC0000005",
+        "invoice_number": "728332",
+        "order_number": "728332",
+        "shipment_number": null,
+        "email": "essetambemtem@email.com",
+        "phone": "11910203040"
+      }
+    ],
+    "job": {
+      "id": "5f1f1fb89db11278e2a9e935",
+      "due_date": 1595844000000,
+      "routing": "5f1f1fa19db11278e2a9e811",
+      "route": {
+        "id": "5f1f1fa59db11278e2a9e8d8",
+        "name": "Rota 1"
+      },
+      "operator": {
+        "displayName": "Tyler Durden",
+        "documentNumber": "1154845444884",
+        "license_plate": "FIG1557",
+        "phone": [
+          "(11) 99241-1224"
+        ]
+      }
+    }
+  },
+  "previous": null
+}
+```
+</details>
+
+### 2. Inicialização do serviço
 Objeto com status `on_route` é enviado quando o operador iniciar o serviço.
 
 <details>
@@ -395,7 +463,7 @@ Objeto com status `on_route` é enviado quando o operador iniciar o serviço.
 ```
 </details>
 
-### 2. Check-in realizado no cliente
+### 3. Check-in realizado no cliente
 Um objeto com status `arrived` é enviado quando o operador realizar o check-in no cliente.
 
 <details>
@@ -455,7 +523,7 @@ Um objeto com status `arrived` é enviado quando o operador realizar o check-in 
 ```
 </details>
 
-### 3. Operador em serviço
+### 4. Operador em serviço
 Um objeto com o status `servicing` é enviado quando o operador inicia o serviço, seja ele a descarga do veículo, realização da entrega, retirada de objeto, etc.
 
 <details>
@@ -515,7 +583,7 @@ Um objeto com o status `servicing` é enviado quando o operador inicia o serviç
 ```
 </details>
 
-### 4. Finalização de serviço
+### 5. Finalização de serviço
 Um objeto com status `completed` é enviado quando o operador der baixa no aplicativo como Serviço Completo (com sucesso ou não).
 Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexos (assinatura e foto de comprovação da entrega) podem ser obtidos no campo de metadata `values`.
 
@@ -632,7 +700,7 @@ Abaixo podemos observar um evento de serviço completo com **sucesso**. Os anexo
 ```
 </details>
 
-### Finalização com falha
+#### Finalização com falha
 Quando ocorre uma falha ao executar um serviço, seja por destinatário ausente, objeto errado, etc, o evento de serviço vem com `completion_type: failure`, como pode ser visto no objeto de exemplo abaixo.
 
 <details>
