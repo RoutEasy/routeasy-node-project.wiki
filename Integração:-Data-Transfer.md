@@ -372,7 +372,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 }
 ```
 
-**Schema das deliveries:**
+## **Schema das deliveries:**
 
 | Campo                 | Tipo   | Descrição                | Obrigatório |
 |-----------------------|--------|--------------------------|-------------|
