@@ -1,11 +1,11 @@
 
 ## Criando orders
 Para enviar um conjunto de pedidos para serem roteirizados através do Maestro, você precisa enviar uma requisição `HTTP` do tipo `POST` para https://company.routeasy.com.br/orders/import passando dois parâmetros:
-1. api_key
-2. member
+1. `api_key`
+2. `member`
 
-A api_key é a chave que você receberá da equipe RoutEasy;
-O member é o ID de quem está enviando a requisição. O member ID está disponível para consulta na página de configurações (EMPRESA > Membros > Opções do Membro)
+A `api_key` é a chave que você receberá da equipe RoutEasy;
+O `member` é o ID de quem está enviando a requisição. O `member` ID está disponível para consulta na página de configurações (EMPRESA > Membros > Opções do Membro)
 
 **Exemplo de requisição:** 
 > https://company.routeasy.com.br/orders/import?member=5f203551df950f3d6fbb92b5&api_key=eyJ0eXAiOiJKV1asdFahbGciOiJIUzI1NiJ9.eyJfaWQiOiI1OTRiY2ZlMzNiMWJlZWQ5NT8Qaj455LkGIiLCJ0aW1lc3RhbXAiOjE1NDUwNzcwNDgxMTd9.UrerOIG-IWB2l5tN7tcsnNPHE0mWSKl8cfSKEw45jH
@@ -311,5 +311,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 | orders.shipment_number                | String   | Número da Remessa                                             | Não             |
 | orders.site                           | String   | ID de Filial                                                  | Não**           |
 
-* O nome das propriedades (kg, m3, brl e units) são customizáveis. Se você quiser mandar `loads.peso` basta deixar configurado na plataforma antes de fazer o envio.
-** O campo `site` só é obrigatório quando a company possui mais de uma filial cadastrada. Caso haja apenas uma, o envio será feito para a única filial existente.
+**Obs.:**<br>
+\* O nome das propriedades (`kg`, `m3`, `brl` e `units`) são customizáveis. Caso queira mandar `loads.peso` basta deixar configurado na plataforma antes de fazer o envio.<br>
+\** O campo `site` só é obrigatório quando a `company` possui mais de uma filial cadastrada. Caso haja apenas uma, o envio será feito para a única filial existente.
