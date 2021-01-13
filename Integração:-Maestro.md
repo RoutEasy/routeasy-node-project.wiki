@@ -1,5 +1,3 @@
-## O que é o Maestro?
-[Mauricio...]
 
 ## Criando orders
 Para enviar um conjunto de pedidos para serem roteirizados através do Maestro, você precisa enviar uma requisição `HTTP` do tipo `POST` para https://company.routeasy.com.br/orders/import passando dois parâmetros:
