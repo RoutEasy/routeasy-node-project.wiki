@@ -1,0 +1,317 @@
+## O que é o Maestro?
+[Mauricio...]
+
+## Criando orders
+Para enviar um conjunto de pedidos para serem roteirizados através do Maestro, você precisa enviar uma requisição `HTTP` do tipo `POST` para https://company.routeasy.com.br/orders/import passando dois parâmetros:
+1. api_key
+2. member
+
+A api_key é a chave que você receberá da equipe RoutEasy;
+O member é o ID de quem está enviando a requisição. O member ID está disponível para consulta na página de configurações (EMPRESA > Membros > Opções do Membro)
+
+**Exemplo de requisição:** 
+> https://company.routeasy.com.br/orders/import?member=5f203551df950f3d6fbb92b5&api_key=eyJ0eXAiOiJKV1asdFahbGciOiJIUzI1NiJ9.eyJfaWQiOiI1OTRiY2ZlMzNiMWJlZWQ5NT8Qaj455LkGIiLCJ0aW1lc3RhbXAiOjE1NDUwNzcwNDgxMTd9.UrerOIG-IWB2l5tN7tcsnNPHE0mWSKl8cfSKEw45jH
+
+### Corpo da requisição
+Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint determinado acima:
+
+```json
+{
+  "orders": [{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "1850",
+	    "name": "Luke Skywalker",
+	      "address": {
+	        "route": "Rua Bacuri",
+	        "street_number": "89",
+	        "neighborhood": "Vila da Saúde",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11955044801",
+	    "email": "luke.skywalker@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "12",
+	    "m3": "1.2",
+	    "brl": "899.49",
+	    "units": "1"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14552",
+	  "order_number": "00423",
+	  "shipment_number": "552"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "1410",
+	    "name": "Leia Organa",
+	      "address": {
+	        "route": "Av. Rio Branco",
+	        "street_number": "1186",
+	        "neighborhood": "Centro",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11922566801",
+	    "email": "leia.organa@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "2",
+	    "m3": "0.2",
+	    "brl": "19.90",
+	    "units": "1"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14553",
+	  "order_number": "00424",
+	  "shipment_number": "553"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "0990",
+	    "name": "Jar Jar Binks",
+	      "address": {
+	        "route": "Rua Paulo de Avelar",
+	        "street_number": "355",
+	        "neighborhood": "Parada Inglesa",
+	        "additional_info": "Casa 2",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11958404901",
+	    "email": "jjbinks@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "32",
+	    "m3": "2.4",
+	    "brl": "1399.49",
+	    "units": "2"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14554",
+	  "order_number": "00422",
+	  "shipment_number": "555"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "1133",
+	    "name": "Palpatine",
+	      "address": {
+	        "route": "Rua Direita",
+	        "street_number": "356",
+	        "neighborhood": "Centro",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11955055122",
+	    "email": "palpatine@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "112",
+	    "m3": "3.9",
+	    "brl": "1.899.99",
+	    "units": "1"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14556",
+	  "order_number": "00421",
+	  "shipment_number": "561"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "1743",
+	    "name": "Anakin Skywalker",
+	      "address": {
+	        "route": "Rua Justo Azambuja",
+	        "street_number": "79",
+	        "neighborhood": "Cambuci",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11936954801",
+	    "email": "anakin.skywalker@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "17.3",
+	    "m3": "2.8",
+	    "brl": "1200",
+	    "units": "1"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14991",
+	  "order_number": "00425",
+	  "shipment_number": "653"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "2442",
+	    "name": "Jin Erso",
+	      "address": {
+	        "route": "Av. Paulista",
+	        "street_number": "500",
+	        "neighborhood": "Bela Vista",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11955044801",
+	    "email": "jin.erso@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "8",
+	    "m3": "0.6",
+	    "brl": "344.49",
+	    "units": "1"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14552",
+	  "order_number": "00426",
+	  "shipment_number": "552"
+	},
+	{
+	  "service_type": "delivery",
+	  "location": {
+	    "code": "1497",
+	    "name": "Lando Calrissian",
+	      "address": {
+	        "route": "Rua Jovita",
+	        "street_number": "237",
+	        "neighborhood": "Santana",
+	        "city": "São Paulo",
+	        "state": "SP",
+	        "postal_code": "",
+	        "country": "Brasil"
+	      },
+        "items": [],
+	    "phone": "11955044801",
+	    "email": "lando.calrissian@gmail.com"
+	  },
+	  "constraints": {
+	    "skills": [],
+	    "window_daily": []
+	  },
+	  "loads": {
+	    "kg": "40.257",
+	    "m3": "4",
+	    "brl": "3899.49",
+	    "units": "3"
+	  },
+	  "schedule_date": [
+	    {
+	      "start_date": "2021-01-06T03:00:00.000Z"
+	    }
+	  ],
+	  "site": "5f203551ae950f0f3fbb92b4",
+      "invoice_number": "14049",
+	  "order_number": "00427",
+	  "shipment_number": "133"
+	}]
+}
+```
+
+| **Campo**                             | **Tipo** | **Descrição**                                                 | **Obrigatório** |
+|---------------------------------------|----------|---------------------------------------------------------------|-----------------|
+| orders                                | Array    | Todas as informações dos pedidos devem vir dentro deste array | Sim             |
+| orders.service_type                   | String   | Tipo de serviço (delivery/pickup)                             | Não             |
+| orders.location                       | Object   | Dados referentes ao cliente                                   | Sim             |
+| orders.location.code                  | String   | Código do cliente                                             | Sim             |
+| orders.location.name                  | String   | Nome do cliente                                               | Sim             |
+| orders.location.address               | Object   | Dados referentes a localização do cliente                     | Sim             |
+| orders.location.address.route         | String   | Logradouro                                                    | Sim             |
+| orders.location.address.street_number | String   | Número                                                        | Sim             |
+| orders.location.address.neighborhood  | String   | Bairro                                                        | Sim             |
+| orders.location.address.city          | String   | Cidade                                                        | Sim             |
+| orders.location.address.state         | String   | Estado                                                        | Sim             |
+| orders.location.address.country       | String   | País                                                          | Não             |
+| orders.location.items                 | Array    | Itens de produtos                                             | Sim             |
+| orders.location.phone                 | String   | Telefone do cliente                                           | Não             |
+| orders.location.email                 | String   | E-mail do cliente                                             | Não             |
+| orders.loads                          | Object   | Cargas                                                        | Sim             |
+| orders.loads.kg                       | String   | Carga de peso*                                                | Sim             |
+| orders.loads.m3                       | String   | Carga de volume*                                              | Sim             |
+| orders.loads.brl                      | String   | Carga de valor*                                               | Sim             |
+| orders.loads.units                    | String   | Carga de caixas*                                              | Sim             |
+| orders.invoice_number                 | String   | Nota Fiscal                                                   | Não             |
+| orders.order_number                   | String   | Número do Pedido                                              | Sim             |
+| orders.shipment_number                | String   | Número da Remessa                                             | Não             |
+| orders.site                           | String   | ID de Filial                                                  | Não**           |
+
+* O nome das propriedades (kg, m3, brl e units) são customizáveis. Se você quiser mandar `loads.peso` basta deixar configurado na plataforma antes de fazer o envio.
+** O campo `site` só é obrigatório quando a company possui mais de uma filial cadastrada. Caso haja apenas uma, o envio será feito para a única filial existente.
