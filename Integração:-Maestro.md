@@ -16,7 +16,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 ```json
 {
   "orders": [{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "1850",
 	    "name": "Luke Skywalker",
@@ -28,17 +27,18 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "state": "SP",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800702",
+				"description": "Óleo Lubrificante para Droids Rebeldes"
+			}
+		}],
 	    "phone": "11955044801",
 	    "email": "luke.skywalker@gmail.com"
 	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
-	  },
 	  "loads": {
-	    "kg": "12",
-	    "m3": "1.2",
+	    "kg": "0.8",
+	    "m3": "0",
 	    "brl": "899.49",
 	    "units": "1"
 	  },
@@ -53,7 +53,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "552"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "1410",
 	    "name": "Leia Organa",
@@ -66,13 +65,14 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800703",
+				"description": "Peruca Cosplay - Sailor Moon"
+			}
+		}],
 	    "phone": "11922566801",
 	    "email": "leia.organa@gmail.com"
-	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
 	  },
 	  "loads": {
 	    "kg": "2",
@@ -91,7 +91,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "553"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "0990",
 	    "name": "Jar Jar Binks",
@@ -105,19 +104,20 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800704",
+				"description": "AirBag para Aeronaves de Pequeno Porte"
+			}
+		}],
 	    "phone": "11958404901",
 	    "email": "jjbinks@gmail.com"
 	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
-	  },
 	  "loads": {
 	    "kg": "32",
-	    "m3": "2.4",
+	    "m3": "0.4",
 	    "brl": "1399.49",
-	    "units": "2"
+	    "units": "1"
 	  },
 	  "schedule_date": [
 	    {
@@ -130,7 +130,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "555"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "1133",
 	    "name": "Palpatine",
@@ -143,18 +142,19 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800705",
+				"description": "Touro Mecânico para Eventos"
+			}
+		}],
 	    "phone": "11955055122",
 	    "email": "palpatine@gmail.com"
-	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
 	  },
 	  "loads": {
 	    "kg": "112",
 	    "m3": "3.9",
-	    "brl": "1.899.99",
+	    "brl": "6.899.99",
 	    "units": "1"
 	  },
 	  "schedule_date": [
@@ -168,7 +168,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "561"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "1743",
 	    "name": "Anakin Skywalker",
@@ -181,19 +180,25 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800706",
+				"description": "Porta-Sabre para Jedis - Verde"
+			}
+		}, {
+			"product": {
+				"code": "000800706",
+				"description": "Porta-Sabre para Jedis - Azul"
+			}
+		}],
 	    "phone": "11936954801",
 	    "email": "anakin.skywalker@gmail.com"
 	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
-	  },
 	  "loads": {
-	    "kg": "17.3",
+	    "kg": "7.3",
 	    "m3": "2.8",
 	    "brl": "1200",
-	    "units": "1"
+	    "units": "2"
 	  },
 	  "schedule_date": [
 	    {
@@ -206,7 +211,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "653"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "2442",
 	    "name": "Jin Erso",
@@ -219,13 +223,14 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800707",
+				"description": "Projetor de Mesa Céu Estrelado"
+			}
+		}],
 	    "phone": "11955044801",
 	    "email": "jin.erso@gmail.com"
-	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
 	  },
 	  "loads": {
 	    "kg": "8",
@@ -244,7 +249,6 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	  "shipment_number": "552"
 	},
 	{
-	  "service_type": "delivery",
 	  "location": {
 	    "code": "1497",
 	    "name": "Lando Calrissian",
@@ -257,13 +261,14 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 	        "postal_code": "",
 	        "country": "Brasil"
 	      },
-        "items": [],
+        "items": [{
+			"product": {
+				"code": "000800708",
+				"description": "Kit de Cartas para Mágicos"
+			}
+		}],
 	    "phone": "11955044801",
 	    "email": "lando.calrissian@gmail.com"
-	  },
-	  "constraints": {
-	    "skills": [],
-	    "window_daily": []
 	  },
 	  "loads": {
 	    "kg": "40.257",
@@ -299,6 +304,9 @@ Segue um exemplo do corpo da requisição que deve ser enviado para o endpoint d
 | orders.location.address.state         | String   | Estado                                                        | Sim             |
 | orders.location.address.country       | String   | País                                                          | Não             |
 | orders.location.items                 | Array    | Itens de produtos                                             | Sim             |
+| orders.location.items.product             | Object | Objeto com informações do produto                             | Não         |
+| orders.location.items.product.code        | String | Código do Produto (SKU)                                       | Não         |
+| orders.location.items.product.description | String | Descrição do Produto                                          | Não         |
 | orders.location.phone                 | String   | Telefone do cliente                                           | Não             |
 | orders.location.email                 | String   | E-mail do cliente                                             | Não             |
 | orders.loads                          | Object   | Cargas                                                        | Sim             |
