@@ -40,6 +40,8 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
         "country": "BRASIL"
       },
       "constraints": {
+      	"priority": 1000,
+      	"sequence": 20,
       	"skills": ["fragil"],
       	"prohibited_vehicles": [
       		"5cf5fe2a90d8f250edbea30e",
@@ -68,6 +70,8 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "email": "",
       "phone": "11910203040",
       "constraints": {
+      	"priority": 500,
+      	"sequence": 10,
       	"skills": ["fragil"],
       	"prohibited_vehicles": [
       		"5cf5fe2a90d8f250edbea30e",
@@ -140,6 +144,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "email": "",
       "phone": "11910203040",
       "constraints": {
+      	"sequence": 15,
       	"skills": ["fragil"],
       	"prohibited_vehicles": [
       		"5cf5fe2a90d8f250edbea30e",
@@ -177,6 +182,7 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "email": "",
       "phone": "11910203040",
       "constraints": {
+      	"priority": -100,
       	"skills": ["fragil"],
       	"prohibited_vehicles": [
       		"5cf5fe2a90d8f250edbea30e",
@@ -251,6 +257,8 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
       "email": "",
       "phone": "11910203040",
       "constraints": {
+      	"priority": 5000,
+      	"sequence": 100,
       	"skills": ["fragil"],
       	"prohibited_vehicles": [
       		"5cf5fe2a90d8f250edbea30e",
@@ -390,7 +398,9 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | email                 | String | E-mail do Cliente        | Não         |
 | phone                 | String | Telefone do Cliente      | Não         |
 | constraints           | Object | Objeto de Restrições     | Não         |
-| constraints.skills    | String  | Array de Strings contendo características| Não         |
+| constraints.priority  | Number | Prioridade para o atendimento do cliente **²** | Não (Dafault: 0) |
+| constraints.sequence  | Number | Prioridade na sequencia de atendimento do cliente **³** | Não (Dafault: 0) |
+| constraints.skills    | String | Array de Strings contendo características| Não         |
 | constraints.prohibited_vehicles| String | Array de IDs de veículos proibidos| Não         |
 | constraints.window_daily| Object Array | Array de objetos de janela horária| Não         |
 | constraints.window_daily.start_time| String | Data de início| Não         |
@@ -408,6 +418,9 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | address.geocode.lng   | Float  | Longitude                | Sim         |
 
 _[1] O `loads` é um array de capacidades. O index[0] é o peso em quilo (kg) e o index[1] é o volume em metros cúbicos (m³). Os demais indexes são usados apenas em casos de multicapacidade._
+_[2] A `priority` define o nível de importância para o atendimento de um cliente em relação aos demais. Caso as restrições operacionais impessam que o algoritmo atenda a totalidade dos clientes, os serviços que possuírem maior prioridade terão maiores chances de serem programados em rota do que clientes com baixa prioridade._
+_[3] O `sequence` define o nível de importância de um cliente em ser atendido antes dos demais clientes em uma mesma rota. Clientes com maior prioridade no sequenciamento serão programados pelo algoritmo para serem atendidos sempre antes de realizar o atendimento de clientes com menor prioridade, mesmo que seja necessário elevar a distância total da rota para respeitar essa restrição. Clientes que possuem a mesma `sequence` na rota terão a sua sequência de atendimento definida em razão de outras restrições e da busca pela redução da quilometragem total da rota._
+
 
 Sobre os campos de endereço, você pode mandar **ou** só o objeto `address.geocode` preenchido **ou** os demais campos. Quando já tem o _geolocation_, o sistema pula a etapa de busca das coordenadas, quando não tem ele pega os dados do endereço e busca na API do Google. Ou seja, nenhum aí é obrigatório de verdade. Mas eu coloquei tudo como "Sim" porque **tem que ser um ou outro**.
 
