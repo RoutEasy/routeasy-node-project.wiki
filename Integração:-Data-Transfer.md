@@ -418,7 +418,9 @@ Delivery group é o objeto com o qual vamos trabalhar aqui. Basicamente ele é u
 | address.geocode.lng   | Float  | Longitude                | Sim         |
 
 _[1] O `loads` é um array de capacidades. O index[0] é o peso em quilo (kg) e o index[1] é o volume em metros cúbicos (m³). Os demais indexes são usados apenas em casos de multicapacidade._
+
 _[2] A `priority` define o nível de importância para o atendimento de um cliente em relação aos demais. Caso as restrições operacionais impessam que o algoritmo atenda a totalidade dos clientes, os serviços que possuírem maior prioridade terão maiores chances de serem programados em rota do que clientes com baixa prioridade._
+
 _[3] O `sequence` define o nível de importância de um cliente em ser atendido antes dos demais clientes em uma mesma rota. Clientes com maior prioridade no sequenciamento serão programados pelo algoritmo para serem atendidos sempre antes de realizar o atendimento de clientes com menor prioridade, mesmo que seja necessário elevar a distância total da rota para respeitar essa restrição. Clientes que possuem a mesma `sequence` na rota terão a sua sequência de atendimento definida em razão de outras restrições e da busca pela redução da quilometragem total da rota._
 
 
